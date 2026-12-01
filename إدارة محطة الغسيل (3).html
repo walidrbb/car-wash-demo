@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a3d">
+<title>إدارة محطة الغسيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef4f7;--card:#fff;--ink:#0b2a3d;--mute:#4d6b7a;--line:#cbdde5;--navy:#0b2a3d;--navy-ink:#fff;--sun:#ffc93c;--good:#17784a;--bad:#c62828;--soft:#dcebf1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071b28;--card:#0f2f43;--ink:#eaf6f8;--mute:#9bbac6;--line:#1f4961;--navy:#143f59;--good:#6fe3a2;--bad:#ff8a80;--soft:#1a4560}}
+:root[data-theme="dark"]{--bg:#071b28;--card:#0f2f43;--ink:#eaf6f8;--mute:#9bbac6;--line:#1f4961;--navy:#143f59;--good:#6fe3a2;--bad:#ff8a80;--soft:#1a4560}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px Cairo,Tahoma,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:10px 14px 110px}
+h1{font-size:21px;font-weight:900;margin:4px 2px 12px}.hd{display:flex;align-items:center;gap:10px}.lg2{width:42px;height:42px;object-fit:cover;border-radius:10px;background:#fff}.sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid transparent}.sw button[aria-pressed="true"]{border-color:var(--sun);outline:3px solid var(--ink)}.sm{min-height:48px;font-size:15px;margin-top:0}
+h2{font-size:18px;margin:0 0 10px}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+section[hidden],.ov[hidden]{display:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ctr{display:grid;grid-template-columns:68px 1fr 68px;gap:8px;align-items:center}
+.ctr .nm{font-weight:700;line-height:1.3}.ctr .sb{font-size:13px;color:var(--mute)}
+.ctr input{text-align:center;font-size:40px;min-height:64px;padding:0}
+.stp{height:68px;border-radius:18px;font-size:36px;font-weight:900;background:var(--navy);color:#fff}
+.stp.m{background:var(--soft);color:var(--ink)}.stp:active{transform:scale(.94)}
+.sum{background:var(--navy);color:#fff;border-color:var(--navy)}
+.big{font-size:38px;font-weight:900;color:var(--sun)}
+.lbl{font-size:15px;opacity:.9}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 5px}
+.fld{margin-bottom:12px}
+input[type=number],input[type=text],textarea{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:900 22px Cairo,Tahoma,sans-serif;padding:0 14px;text-align:right}
+input[type=text]{font-size:17px;font-weight:500}
+textarea{min-height:110px;padding:10px 12px;font:500 13px monospace;direction:ltr;text-align:left}
+input:focus,button:focus-visible,textarea:focus{outline:3px solid var(--sun);outline-offset:2px}
+.cta{width:100%;min-height:62px;border-radius:18px;background:var(--sun);color:#0b2a3d;font-size:18px;font-weight:900;margin-top:6px}
+.ghost{min-height:52px;border-radius:16px;background:transparent;border:2px solid var(--line);font-size:15px;font-weight:700;padding:0 10px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.net{text-align:center}.net .v{font-size:46px;font-weight:900}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;border-radius:16px;margin-bottom:8px;background:var(--card);border:2px solid var(--line);border-inline-start:9px solid var(--c)}
+.fb b{font-size:22px;white-space:nowrap}
+.fc .top{display:flex;align-items:center;gap:10px;border-inline-start:9px solid var(--c);padding-inline-start:10px}
+.fc .ic{font-size:30px}.fc .bal{font-size:36px;font-weight:900;margin:8px 0 4px}
+.bar{height:14px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.mute{color:var(--mute);font-size:14px}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn2 button{min-height:52px;border-radius:14px;font-weight:900;font-size:16px;color:#fff}
+.out{background:var(--bad)}.in{background:var(--good)}
+:root:not([data-theme="light"]) .out,:root:not([data-theme="light"]) .in{color:#06202c}
+.chip{display:inline-block;background:var(--soft);border-radius:10px;padding:2px 9px;margin:2px 0 2px 4px;font-size:13px;font-weight:700}
+.lg{border-inline-start:9px solid var(--good)}.lg.o{border-inline-start-color:var(--bad)}
+.del{margin-top:8px;min-height:44px;font-size:14px;color:var(--bad)}
+nav{position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{background:none;padding:6px 2px;border-radius:14px;font-size:12px;font-weight:700;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:1px;min-height:56px}
+nav button span{font-size:22px}nav button[aria-selected="true"]{background:var(--navy);color:#fff}
+.ov{position:fixed;inset:0;background:rgba(3,15,22,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+#toast{position:fixed;inset:auto 14px calc(84px + env(safe-area-inset-bottom,0px)) 14px;margin:0 auto;max-width:420px;background:var(--navy);color:#fff;padding:13px 16px;border-radius:14px;font-weight:700;text-align:center;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}#toast.er{background:var(--bad);color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1 class="hd"><span id="hl"></span><span id="hn"></span></h1>
+
+<section id="p0">
+<div id="ctr"></div>
+<div class="card sum">
+<div class="row"><span class="lbl">إجمالي السيارات</span><span class="big" id="cars">0</span></div>
+<div class="row"><span class="lbl">أجرة العامل (دج)</span><span class="big" id="wage">0</span></div>
+</div>
+<div class="card">
+<div class="fld"><label for="gross">إجمالي مداخيل اليوم — لاكاس (دج)</label><input type="number" id="gross" inputmode="numeric" min="0" placeholder="0"></div>
+<div class="fld"><label for="exp">مصاريف إضافية (دج)</label><input type="number" id="exp" inputmode="numeric" min="0" placeholder="0"></div>
+<div class="fld" style="margin:0"><label for="note">ملاحظة المصروف</label><input type="text" id="note" placeholder="مثال: صابون، كهرباء…"></div>
+</div>
+<div class="card net"><div class="lbl">صافي ربح اليوم (دج)</div><div class="v" id="net">0</div></div>
+<div id="prev"></div>
+<button class="cta" id="commit">اعتماد وترحيل اليوم إلى الحصالات</button>
+<div class="two"><button class="ghost" id="wcopy">نسخ ملخص اليوم</button><button class="ghost" id="wsend">إرسال عبر واتساب</button></div>
+</section>
+
+<section id="p1" hidden>
+<div class="card sum"><div class="lbl">إجمالي السيولة المجمّعة في كل الحصالات</div><div class="big" id="tot">0</div></div>
+<div id="fcs"></div>
+</section>
+
+<section id="p2" hidden><h2>السجل التاريخي</h2><div id="log"></div></section>
+
+<section id="p3" hidden>
+<div class="card"><h2>هوية المحطة</h2>
+<div class="fld"><label for="bn">اسم المحطة / النشاط</label><input type="text" id="bn"></div>
+<div class="fld"><label for="lf">الشعار (صورة صغيرة)</label><div class="row"><span id="bl"></span><div style="flex:1;display:grid;gap:8px"><input type="file" id="lf" accept="image/*"><button class="ghost sm" id="ld">حذف الشعار</button></div></div></div>
+<div class="fld"><label>لون الواجهة</label><div class="sw" id="sw"></div></div>
+<div class="fld" style="margin:0"><label for="bc">رمز العملة</label><input type="text" id="bc" maxlength="6"></div></div>
+<div class="card"><h2>أجرة العامل (دج)</h2>
+<div class="g2"><div class="fld"><label for="r0">كامل</label><input type="number" id="r0" inputmode="numeric" min="0"></div>
+<div class="fld"><label for="r1">أحادي</label><input type="number" id="r1" inputmode="numeric" min="0"></div>
+<div class="fld"><label for="r2">ماء فقط</label><input type="number" id="r2" inputmode="numeric" min="0"></div></div></div>
+<div class="card"><h2>الحصالات</h2><div id="sfs"></div>
+<button class="ghost" id="addF" style="margin-bottom:12px">➕ إضافة حصالة جديدة</button>
+<div class="row"><b>مجموع النسب</b><b id="ptot">100%</b></div></div>
+<button class="cta" id="saveS" style="margin-bottom:16px">حفظ الإعدادات</button>
+<div class="card"><h2>النسخ الاحتياطي</h2>
+<textarea id="bk" placeholder="كود البيانات يظهر هنا، أو الصق نسخة سابقة لاستيرادها"></textarea>
+<div class="two"><button class="ghost" id="exp2">تصدير (نسخ الكود)</button><button class="ghost" id="imp">استيراد من الكود</button></div>
+<div class="two"><button class="ghost" id="kit">إعدادات جاهزة للزبون</button><button class="ghost" id="fr" style="color:var(--bad)">إعادة ضبط المصنع</button></div>
+<div class="mute" style="margin-top:6px">«إعدادات جاهزة» تحتوي الهوية والأسعار والنسب فقط، دون أرصدة أو سجل. استوردها عند الزبون الجديد بزر الاستيراد.</div>
+<div class="fld" style="margin-top:10px"><label for="fl">أو اختر ملف JSON</label><input type="file" id="fl" accept=".json,application/json" style="width:100%"></div></div>
+</section>
+</div>
+
+<nav id="nav">
+<button data-t="0" aria-selected="true"><span>🧮</span>اليوم</button>
+<button data-t="1" aria-selected="false"><span>🏦</span>الحصالات</button>
+<button data-t="2" aria-selected="false"><span>📜</span>السجل</button>
+<button data-t="3" aria-selected="false"><span>⚙️</span>الإعدادات</button>
+</nav>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const KEY='doctorwash_v1',$=id=>document.getElementById(id);
+const FN=[['طوارئ الماتريال','🛠️','#e08a00'],['المهر والزواج','💍','#d6457a'],['تسديد الديون','🧾','#7a5cd6'],['المصروف الشخصي','👛','#1b9d6a']];
+const TY=[['full','غسيل كامل','داخلي وخارجي'],['single','غسيل أحادي','خارجي أو داخلي فقط'],['water','ماء فقط','Rincage']];
+const def=()=>({S:{r:{full:250,single:200,water:100},p:[15,40,25,20],g:[0,0,0,0],b:{name:'Doctor Wash',logo:'',color:'#0b2a3d',cur:'دج'},n:['طوارئ الماتريال','المهر والزواج','تسديد الديون','المصروف الشخصي'],ic:['🛠️','💍','🧾','👛'],co:['#e08a00','#d6457a','#7a5cd6','#1b9d6a']},B:[0,0,0,0],D:{full:0,single:0,water:0,gross:'',exp:'',note:''},L:[]});
+let A=def();
+function merge(r){const d=def();return{S:{r:Object.assign(d.S.r,(r.S||{}).r),p:(r.S&&r.S.p)||d.S.p,g:(r.S&&r.S.g)||d.S.g,b:Object.assign(d.S.b,(r.S||{}).b),n:(r.S&&r.S.n)||d.S.n,ic:(r.S&&r.S.ic)||d.S.ic,co:(r.S&&r.S.co)||d.S.co},B:r.B||d.B,D:Object.assign(d.D,r.D),L:r.L||[]}}
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)A=merge(r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const U=s=>String(s).replace(/دج/g,A.S.b.cur),CUR=()=>A.S.b.cur;
+const PAL=['#0a8ea3','#c2410c','#4d7c0f','#a21caf','#0369a1','#b45309'];
+function names(){const S=A.S;S.ic=S.ic||[];S.co=S.co||[];FN.length=0;S.n.forEach((nm,i)=>{A.B[i]=A.B[i]||0;S.p[i]=S.p[i]||0;S.g[i]=S.g[i]||0;FN.push([nm,S.ic[i]||'💰',S.co[i]||PAL[i%PAL.length]])})}
+const COLORS=['#0b2a3d','#0a6b78','#17663f','#5b3f9e','#8e2442','#2b3440'];
+let statics=[];
+function applyBrand(){const b=A.S.b;document.documentElement.style.setProperty('--navy',b.color);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=b.color;
+  $('hl').innerHTML=b.logo?`<img class="lg2" alt="" src="${esc(b.logo)}">`:'🚗';$('hn').textContent=b.name;document.title=b.name;
+  statics.forEach(s=>s.n.nodeValue=s.t.replace(/دج/g,b.cur))}
+const n=v=>Math.max(0,parseFloat(v)||0),f=x=>Math.round(x).toLocaleString('en-US');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=t=>{const d=new Date(t);return d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+let tm;function toast(m,er){const t=$('toast');t.textContent=m;t.className='on'+(er?' er':'');clearTimeout(tm);tm=setTimeout(()=>t.className='',2400)}
+function show(h){$('sheet').innerHTML=U(h);$('ov').hidden=false}
+const close=()=>$('ov').hidden=true;
+function ask(t,m,ok,cb){show(`<h2>${t}</h2><p>${m}</p><button class="cta" id="mOk">${ok}</button><button class="ghost" id="mNo" style="margin-top:8px">إلغاء</button>`);$('mOk').onclick=()=>{close();cb()};$('mNo').onclick=close}
+$('ov').onclick=e=>{if(e.target===$('ov'))close()};
+
+function calc(){const D=A.D,r=A.S.r;
+  const cars=D.full+D.single+D.water,wage=D.full*r.full+D.single*r.single+D.water*r.water,gross=n(D.gross),exp=n(D.exp),net=gross-wage-exp;
+  const parts=A.S.p.map(p=>Math.round(Math.max(0,net)*p/100));
+  if(net>0){const mi=A.S.p.indexOf(Math.max(...A.S.p));parts[mi]+=Math.round(net)-parts.reduce((a,b)=>a+b,0)}
+  return{cars,wage,gross,exp,net,parts}}
+
+TY.forEach(([k,nm,sb])=>{const d=document.createElement('div');d.className='card ctr';
+  d.innerHTML=`<button class="stp m" data-k="${k}" data-d="-1" aria-label="إنقاص ${nm}">−</button><div style="text-align:center"><div class="nm">${nm}</div><div class="sb">${sb} · <span id="r-${k}"></span></div><input type="number" id="q-${k}" inputmode="numeric" min="0" aria-label="عدد ${nm}"></div><button class="stp" data-k="${k}" data-d="1" aria-label="زيادة ${nm}">+</button>`;
+  $('ctr').appendChild(d);
+  $('q-'+k).oninput=e=>{A.D[k]=Math.floor(n(e.target.value));save();renderDay()}});
+document.querySelectorAll('.stp').forEach(b=>b.onclick=()=>{const k=b.dataset.k;A.D[k]=Math.max(0,A.D[k]+ +b.dataset.d);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}save();renderDay()});
+[['gross'],['exp'],['note']].forEach(([k])=>$(k).oninput=e=>{A.D[k]=e.target.value;save();renderDay()});
+function setInputs(){['gross','exp','note'].forEach(k=>$(k).value=A.D[k])}
+
+function renderDay(){const c=calc();
+  TY.forEach(([k])=>{$('r-'+k).textContent=A.S.r[k]+' '+CUR();if(document.activeElement!==$('q-'+k))$('q-'+k).value=A.D[k]});
+  $('cars').textContent=c.cars;$('wage').textContent=f(c.wage);
+  const v=$('net');v.textContent=f(c.net);v.className='v '+(c.net>=0?'pos':'neg');
+  $('prev').innerHTML=U(FN.map((x,i)=>`<div class="fb" style="--c:${x[2]}"><span>${x[1]} ${x[0]} <span class="mute">${A.S.p[i]}%</span></span><b>${f(c.parts[i])} دج</b></div>`).join(''))}
+
+function renderFunds(){$('tot').textContent=f(A.B.reduce((a,b)=>a+b,0))+' '+CUR();
+  $('fcs').innerHTML=U(FN.map((x,i)=>{const g=A.S.g[i],pc=g>0?Math.min(100,Math.max(0,A.B[i]/g*100)):0;
+  return`<div class="card fc"><div class="top" style="--c:${x[2]}"><span class="ic">${x[1]}</span><div><b>${x[0]}</b><div class="mute">النسبة: ${A.S.p[i]}%</div></div></div>
+  <div class="bal ${A.B[i]<0?'neg':''}">${f(A.B[i])} دج</div>
+  ${g>0?`<div class="bar" role="progressbar" aria-valuenow="${Math.round(pc)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><div class="mute">${Math.round(pc)}% من الهدف ${f(g)} دج</div>`:''}
+  <div class="btn2"><button class="out" data-act="out" data-i="${i}">سحب / صرف (−)</button><button class="in" data-act="in" data-i="${i}">إضافة يدوية (+)</button></div></div>`}).join(''))}
+
+function renderLog(){const L=A.L.slice().sort((a,b)=>b.t-a.t);
+  $('log').innerHTML=U(L.length?L.map(e=>{
+  if(e.type==='day')return`<div class="card lg"><div class="row"><b>ترحيل يومي</b><span class="mute">${dt(e.t)}</span></div>
+  <div>${e.cars} سيارة · لاكاس ${f(e.gross)} · عامل ${f(e.wage)} · مصاريف ${f(e.exp)}${e.note?' ('+esc(e.note)+')':''}</div>
+  <div class="pos" style="font-weight:900;font-size:20px">الصافي ${f(e.net)} دج</div>
+  <div>${e.parts.map((p,i)=>`<span class="chip">${FN[i][1]} ${f(p)}</span>`).join('')}</div>
+  <button class="ghost del" data-act="del" data-id="${e.id}">تراجع / حذف</button></div>`;
+  const o=e.type==='out';return`<div class="card lg ${o?'o':''}"><div class="row"><b>${o?'سحب / صرف':'إضافة يدوية'} — ${FN[e.fund][1]} ${FN[e.fund][0]}</b><span class="mute">${dt(e.t)}</span></div>
+  <div class="${o?'neg':'pos'}" style="font-weight:900;font-size:22px">${o?'−':'+'}${f(e.amt)} دج</div>${e.reason?`<div class="mute">${esc(e.reason)}</div>`:''}
+  <button class="ghost del" data-act="del" data-id="${e.id}">تراجع / حذف</button></div>`}).join(''):'<div class="card mute">لا توجد عمليات بعد.</div>')}
+
+function renderSet(){['full','single','water'].forEach((k,i)=>$('r'+i).value=A.S.r[k]);
+  $('sfs').innerHTML=U(FN.map((x,i)=>`<div style="border-inline-start:9px solid ${x[2]};padding-inline-start:10px;margin-bottom:14px"><div class="row"><b>${x[1]}</b><button class="ghost sm" data-act="rm" data-i="${i}" style="width:auto;color:var(--bad)">حذف الحصالة</button></div><div class="fld"><label for="sn${i}">اسم الحصالة</label><input type="text" id="sn${i}" value="${esc(x[0])}"></div>
+  <div class="g2"><div><label for="sp${i}">النسبة %</label><input type="number" id="sp${i}" inputmode="decimal" min="0" max="100" value="${A.S.p[i]}"></div>
+  <div><label for="sb${i}">الرصيد الحالي (دج)</label><input type="number" id="sb${i}" inputmode="numeric" value="${A.B[i]}"></div></div>
+  <label for="sg${i}" style="margin-top:8px">الهدف المالي (اختياري)</label><input type="number" id="sg${i}" inputmode="numeric" min="0" value="${A.S.g[i]||''}"></div>`).join(''));
+  FN.forEach((_,i)=>$('sp'+i).oninput=ptot);ptot();brandUI()}
+function ptot(){const t=FN.reduce((a,_,i)=>a+n($('sp'+i).value),0),el=$('ptot');el.textContent=(Math.round(t*100)/100)+'%'+(Math.abs(t-100)>.01?' — يجب أن يساوي 100%':' ✔');el.className=Math.abs(t-100)>.01?'neg':'pos'}
+$('saveS').onclick=()=>{const p=FN.map((_,i)=>n($('sp'+i).value)),t=p.reduce((a,b)=>a+b,0);
+  if(Math.abs(t-100)>.01){toast('مجموع النسب '+t+'% — يجب أن يكون 100%',1);return}
+  const nm=$('bn').value.trim();if(!nm){toast('اكتب اسم المحطة',1);return}
+  A.S.b={name:nm,logo:tb.logo,color:tb.color,cur:$('bc').value.trim()||'دج'};A.S.n=FN.map((_,i)=>$('sn'+i).value.trim()||FN[i][0]);names();
+  A.S.r={full:n($('r0').value),single:n($('r1').value),water:n($('r2').value)};A.S.p=p;
+  A.S.g=FN.map((_,i)=>n($('sg'+i).value));A.B=FN.map((_,i)=>parseFloat($('sb'+i).value)||0);
+  save();applyBrand();renderAll();renderSet();toast('تم حفظ الإعدادات ✔')};
+
+function addFund(){let ic='💰';const IC=['💰','🚗','🏠','🎓','✈️','🕋','🩺','🎁'];
+  show(`<h2>إضافة حصالة جديدة</h2><div class="fld"><label for="fn">اسم الحصالة</label><input type="text" id="fn" placeholder="مثال: حصالة السفر"></div><label>الأيقونة</label><div class="sw" id="fi" style="margin-bottom:14px">${IC.map(x=>`<button style="background:var(--soft);font-size:24px" data-e="${x}" aria-pressed="${x===ic}">${x}</button>`).join('')}</div><button class="cta" id="fok">إضافة</button><button class="ghost" id="fno" style="margin-top:8px">إلغاء</button><div class="mute" style="margin-top:8px">تبدأ بنسبة 0% — عدّل النسب من الإعدادات.</div>`);
+  $('fi').onclick=e=>{const b=e.target.closest('button');if(!b)return;ic=b.dataset.e;document.querySelectorAll('#fi button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('fno').onclick=close;$('fn').focus();
+  $('fok').onclick=()=>{const nm=$('fn').value.trim();if(!nm){toast('اكتب اسم الحصالة',1);return}
+    const i=A.S.n.length;A.S.n.push(nm);A.S.ic.push(ic);A.S.co.push(PAL[i%PAL.length]);A.S.p.push(0);A.S.g.push(0);A.B.push(0);
+    save();names();close();renderAll();renderSet();toast('تمت إضافة الحصالة ✔')}}
+$('addF').onclick=addFund;
+function rmFund(i){
+  if(A.S.n.length<=1){toast('يجب أن تبقى حصالة واحدة على الأقل',1);return}
+  const used=A.L.some(e=>e.type==='day'?(e.parts[i]||0)!==0:e.fund===i);
+  if(A.B[i]!==0||used){toast('لا يمكن حذف حصالة لها رصيد أو عمليات مسجلة',1);return}
+  if(A.S.p[i]>0){toast('صفّر نسبتها واحفظ أولاً',1);return}
+  ask('حذف الحصالة؟',`سيتم حذف «${esc(FN[i][0])}» نهائياً.`,'نعم، احذف',()=>{
+    ['n','ic','co','p','g'].forEach(k=>A.S[k].splice(i,1));A.B.splice(i,1);
+    A.L.forEach(e=>{if(e.type==='day'){if(e.parts.length>i)e.parts.splice(i,1)}else if(e.fund>i)e.fund--});
+    save();names();renderAll();renderSet();toast('تم حذف الحصالة ✔')})}
+let tb={};
+function brandUI(){tb={color:A.S.b.color,logo:A.S.b.logo};$('bn').value=A.S.b.name;$('bc').value=A.S.b.cur;logoUI();
+  $('sw').innerHTML=COLORS.map(c=>`<button style="background:${c}" data-c="${c}" aria-label="لون الواجهة" aria-pressed="${c===tb.color}"></button>`).join('')}
+function logoUI(){$('bl').innerHTML=tb.logo?`<img class="lg2" alt="" src="${esc(tb.logo)}">`:'<span class="mute">لا يوجد شعار</span>'}
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;tb.color=b.dataset.c;document.documentElement.style.setProperty('--navy',tb.color);document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('lf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);tb.logo=c.toDataURL('image/png');logoUI()};im.onerror=()=>toast('تعذر قراءة الصورة',1);im.src=r.result};r.readAsDataURL(fl)};
+$('ld').onclick=()=>{tb.logo='';logoUI()};
+function renderAll(){renderDay();renderFunds();renderLog()}
+function tab(t){[0,1,2,3].forEach(i=>$('p'+i).hidden=i!==t);
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===t));
+  applyBrand();if(t===3)renderSet();window.scrollTo(0,0)}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)tab(+b.dataset.t)};
+
+$('commit').onclick=()=>{const c=calc();if(c.net<=0){toast('الصافي غير موجب — راجع المبالغ',1);return}
+  ask('اعتماد وترحيل اليوم؟',`سيُوزَّع صافي ${f(c.net)} دج على الحصالات الأربع ثم يبدأ يوم جديد.`,'نعم، اعتماد',()=>{
+  const q={full:A.D.full,single:A.D.single,water:A.D.water},note=A.D.note;
+  c.parts.forEach((p,i)=>A.B[i]+=p);
+  A.L.push({id:Date.now(),type:'day',t:Date.now(),cars:c.cars,q,gross:c.gross,wage:c.wage,exp:c.exp,note,net:c.net,parts:c.parts});
+  A.D=def().D;setInputs();save();renderAll();toast('تم الترحيل إلى الحصالات ✔');tab(1)})};
+
+function summary(){const c=calc(),D=A.D;
+  return U(`🚗 ${A.S.b.name} — ${new Date().toLocaleDateString('fr-FR')}\nالسيارات: ${c.cars} (كامل ${D.full} · أحادي ${D.single} · ماء ${D.water})\nلاكاس: ${f(c.gross)} دج\nأجرة العامل: ${f(c.wage)} دج\nمصاريف: ${f(c.exp)} دج${D.note?' ('+D.note+')':''}\nالصافي: ${f(c.net)} دج\n— التوزيع —\n`+FN.map((x,i)=>`${x[1]} ${x[0]}: ${f(c.parts[i])} دج`).join('\n'))}
+function copy(t,m){const done=()=>toast(m||'تم النسخ ✔');
+  try{navigator.clipboard.writeText(t).then(done,()=>fb())}catch(e){fb()}
+  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('تعذر النسخ',1)}a.remove()}}
+$('wcopy').onclick=()=>copy(summary());
+$('wsend').onclick=()=>{const t=summary();copy(t,'تم نسخ الملخص — جارٍ فتح واتساب');window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')};
+
+function op(type,i){const o=type==='out';
+  show(`<h2>${o?'سحب / صرف من':'إضافة يدوية إلى'} ${FN[i][1]} ${FN[i][0]}</h2><div class="mute" style="margin-bottom:10px">الرصيد الحالي: ${f(A.B[i])} دج</div>
+  <div class="fld"><label for="oa">المبلغ (دج)</label><input type="number" id="oa" inputmode="numeric" min="0"></div>
+  <div class="fld"><label for="or">${o?'سبب الصرف':'ملاحظة (اختياري)'}</label><input type="text" id="or" placeholder="${o?'مثال: شراء مضخة، دفع جزء من الدين':''}"></div>
+  <button class="cta" id="ok" style="background:var(--${o?'bad':'good'});color:#fff">${o?'تأكيد السحب':'تأكيد الإضافة'}</button><button class="ghost" id="no" style="margin-top:8px">إلغاء</button>`);
+  $('oa').focus();$('no').onclick=close;
+  $('ok').onclick=()=>{const a=n($('oa').value),r=$('or').value.trim();
+    if(!a){toast('أدخل مبلغاً صحيحاً',1);return}
+    if(o&&a>A.B[i]){toast('الرصيد غير كافٍ',1);return}
+    if(o&&!r){toast('اكتب سبب الصرف',1);return}
+    A.B[i]+=o?-a:a;A.L.push({id:Date.now(),type,t:Date.now(),fund:i,amt:a,reason:r});
+    save();close();renderAll();toast(o?'تم الخصم ✔':'تمت الإضافة ✔')}}
+function undo(id){const e=A.L.find(x=>x.id===id);if(!e)return;
+  ask('تراجع / حذف العملية؟','سيتم عكس أثرها المالي على الأرصدة. (حذف ترحيل يومي لا يعيد العدادات.)','نعم، احذف',()=>{
+  if(e.type==='day')e.parts.forEach((p,i)=>A.B[i]-=p);else if(e.type==='in')A.B[e.fund]-=e.amt;else A.B[e.fund]+=e.amt;
+  A.L=A.L.filter(x=>x.id!==id);save();renderAll();toast('تم التراجع ✔')})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;if(a==='del')undo(+b.dataset.id);else if(a==='rm')rmFund(+b.dataset.i);else op(a,+b.dataset.i)});
+
+$('exp2').onclick=()=>{$('bk').value=JSON.stringify(A);$('bk').select();copy($('bk').value,'تم نسخ كود النسخة الاحتياطية ✔')};
+function imp(txt){try{const r=JSON.parse(txt);if(!r||!r.S||!r.B)throw 0;
+  ask('استيراد البيانات؟','سيتم استبدال كل البيانات الحالية بالنسخة المستوردة.','نعم، استورد',()=>{A=merge(r);save();setInputs();names();applyBrand();renderAll();renderSet();toast('تم الاستيراد ✔')})}catch(e){toast('الكود غير صالح',1)}}
+$('imp').onclick=()=>imp($('bk').value);
+$('fl').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>imp(r.result);r.readAsText(fl)};
+
+setInputs();renderAll();
+names();
+{const tw=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);let nd;while(nd=tw.nextNode())if(nd.nodeValue.includes('دج'))statics.push({n:nd,t:nd.nodeValue})}
+applyBrand();renderAll();
+$('kit').onclick=()=>{const k=def();k.S=JSON.parse(JSON.stringify(A.S));$('bk').value=JSON.stringify(k);$('bk').select();copy($('bk').value,'تم نسخ الإعدادات الجاهزة ✔')};
+$('fr').onclick=()=>ask('إعادة ضبط المصنع؟','سيتم حذف كل الأرصدة والسجل والإعدادات والهوية نهائياً.','متابعة',()=>ask('تأكيد أخير','هل أنت متأكد تماماً؟ لا يمكن التراجع.','نعم، احذف كل شيء',()=>{A=def();save();setInputs();names();applyBrand();renderAll();renderSet();toast('تمت إعادة الضبط ✔');tab(0)}));
+try{const m={name:A.S.b.name,short_name:A.S.b.name,lang:'ar',dir:'rtl',display:'standalone',background_color:'#0b2a3d',theme_color:'#0b2a3d',start_url:'.'};
+  const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l)}catch(e){}
+</script>
+</body>
+</html>
