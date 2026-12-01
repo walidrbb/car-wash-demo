@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>نظام إدارة محطة الغسيل - نسخة تجريبية (Demo)</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card-light:#334155;--primary:#0ea5e9;--accent:#10b981;--warning:#f59e0b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);padding-bottom:calc(85px + env(safe-area-inset-bottom,0px));line-height:1.5}
+.demo-banner{background:linear-gradient(90deg,#f59e0b,#d97706);color:#0f172a;padding:8px 12px;font-size:.85rem;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.demo-banner button{background:#0f172a;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+header{background:var(--card);padding:16px;border-bottom:1px solid var(--border)}
+.station-info{display:flex;align-items:center;gap:12px}
+.station-logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:bold;color:#fff}
+.station-title h1{font-size:1.1rem;font-weight:800}
+.station-title span{font-size:.8rem;color:var(--muted)}
+.container{max-width:540px;margin:0 auto;padding:14px}
+.worker-hero{background:linear-gradient(135deg,#0284c7,#0369a1);border-radius:16px;padding:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 20px rgba(2,132,199,.25)}
+.worker-hero .label{font-size:.85rem;color:#e0f2fe}
+.worker-hero .amount{font-size:1.75rem;font-weight:900;color:#fff}
+.cars-badge{background:rgba(15,23,42,.35);padding:8px 12px;border-radius:12px;text-align:center}
+.cars-badge strong{display:block;font-size:1.2rem}
+.cars-badge span{font-size:.75rem;color:#e0f2fe}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+.card-title{font-size:1rem;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.wash-item{background:rgba(15,23,42,.55);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.wash-details h3{font-size:.98rem;font-weight:700}
+.wash-details p{font-size:.8rem;color:var(--muted)}
+.counter-controls{display:flex;align-items:center;gap:10px}
+.btn-circle{width:42px;height:42px;border-radius:12px;border:none;font-size:1.4rem;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s}
+.btn-circle:active{transform:scale(.93)}
+.btn-minus{background:var(--card-light);color:var(--text)}
+.btn-plus{background:var(--accent);color:#064e3b}
+.count-num{font-size:1.25rem;font-weight:800;min-width:28px;text-align:center}
+.input-group{margin-bottom:12px}
+.input-group label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+.input-group input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:10px;font-size:1.05rem;font-weight:700}
+.input-group input:focus{outline:none;border-color:var(--primary)}
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.92rem}
+.summary-total{margin-top:10px;padding:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#34d399;font-size:1.05rem}
+.btn-primary{width:100%;background:var(--primary);color:#fff;border:none;padding:14px;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;margin-top:12px}
+.btn-outline{width:100%;background:transparent;color:var(--muted);border:1px solid var(--border);padding:10px;border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;margin-top:8px}
+.pot-card{background:rgba(15,23,42,.6);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.pot-info h4{font-size:.98rem;margin-bottom:2px}
+.pot-info span{font-size:.8rem;color:var(--primary);font-weight:700}
+.pot-balance{text-align:left}
+.pot-balance strong{display:block;font-size:1.15rem;color:#34d399}
+.pot-balance small{font-size:.75rem;color:var(--muted)}
+.locked-box{background:rgba(245,158,11,.08);border:1px dashed var(--warning);border-radius:12px;padding:14px;margin-top:12px;text-align:center}
+.locked-box p{font-size:.86rem;color:#fde68a;margin-bottom:10px}
+.btn-upgrade{background:linear-gradient(90deg,#10b981,#059669);color:#fff;border:none;padding:11px 16px;border-radius:10px;font-weight:800;font-size:.9rem;cursor:pointer;display:inline-block;text-decoration:none;width:100%;text-align:center}
+.setting-locked-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:rgba(15,23,42,.45);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;opacity:.85;cursor:pointer}
+.lock-badge{background:rgba(245,158,11,.2);color:#fbbf24;padding:4px 8px;border-radius:6px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));z-index:100}
+.nav-btn{background:none;border:none;color:var(--muted);font-size:.78rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 12px}
+.nav-btn.active{color:var(--primary)}
+.nav-btn .icon{font-size:1.25rem}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:200}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:400px;width:100%;text-align:center}
+.modal-box h3{margin-bottom:10px;color:#fbbf24}
+.modal-box p{font-size:.9rem;color:#e2e8f0;margin-bottom:16px}
+.modal-features{text-align:right;background:var(--bg);padding:12px;border-radius:10px;margin-bottom:16px;font-size:.85rem}
+.modal-features li{margin-bottom:6px;list-style:none}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  <span>⚡ نسخة تجريبية (Demo) لاستعراض النظام</span>
+  <button onclick="openUpgradeModal()">اطلب نسختك الكاملة</button>
+</div>
+
+<header>
+  <div class="station-info">
+    <div class="station-logo">DW</div>
+    <div class="station-title">
+      <h1>محطة تجريبية للغسيل</h1>
+      <span>نظام ضبط الأجور والحصالات الذكي</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div id="tab-daily" class="tab-content active">
+    <div class="worker-hero">
+      <div>
+        <div class="label">أجرة العامل المستحقة الآن</div>
+        <div class="amount"><span id="worker-total">0</span> دج</div>
+      </div>
+      <div class="cars-badge">
+        <strong id="cars-total">0</strong>
+        <span>سيارة مسجلة</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🚗 تسجيل الغسلات السريع</span>
+        <small style="color:var(--muted);font-weight:400">اضغط + عند كل سيارة</small>
+      </div>
+      <div class="wash-item">
+        <div class="wash-details"><h3>غسيل كامل (داخل + خارج)</h3><p>أجرة العامل: <strong>300 دج</strong></p></div>
+        <div class="counter-controls">
+          <button class="btn-circle btn-minus" onclick="updateWash('full',-1)">−</button>
+          <span class="count-num" id="count-full">0</span>
+          <button class="btn-circle btn-plus" onclick="updateWash('full',1)">+</button>
+        </div>
+      </div>
+      <div class="wash-item">
+        <div class="wash-details"><h3>غسيل أحادي (خارج فقط أو داخل فقط)</h3><p>أجرة العامل: <strong>200 دج</strong></p></div>
+        <div class="counter-controls">
+          <button class="btn-circle btn-minus" onclick="updateWash('single',-1)">−</button>
+          <span class="count-num" id="count-single">0</span>
+          <button class="btn-circle btn-plus" onclick="updateWash('single',1)">+</button>
+        </div>
+      </div>
+      <div class="wash-item">
+        <div class="wash-details"><h3>ضربة ماء فقط</h3><p>أجرة العامل: <strong>100 دج</strong></p></div>
+        <div class="counter-controls">
+          <button class="btn-circle btn-minus" onclick="updateWash('water',-1)">−</button>
+          <span class="count-num" id="count-water">0</span>
+          <button class="btn-circle btn-plus" onclick="updateWash('water',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>💵 صندوق لاكاس والمصاريف</span></div>
+      <div class="input-group">
+        <label>إجمالي مدخول لاكاس اليوم (دج)</label>
+        <input type="number" inputmode="numeric" id="input-kass" placeholder="مثال: 12000" oninput="calculateAll()" />
+      </div>
+      <div class="input-group">
+        <label>مصاريف اليوم (شامبو، قهوة، سلعة...)</label>
+        <input type="number" inputmode="numeric" id="input-expenses" placeholder="مثال: 1000" oninput="calculateAll()" />
+      </div>
+      <div class="summary-row"><span>إجمالي المدخول:</span><strong id="sum-kass">0 دج</strong></div>
+      <div class="summary-row"><span>(-) أجرة العامل:</span><strong id="sum-worker" style="color:#fbbf24">0 دج</strong></div>
+      <div class="summary-row"><span>(-) المصاريف اليومية:</span><strong id="sum-expenses" style="color:#f87171">0 دج</strong></div>
+      <div class="summary-total"><span>صافي ربح المحطة للتوزيع:</span><span id="sum-net">0 دج</span></div>
+      <button class="btn-primary" onclick="closeDayDemo()">📥 ترحيل الصافي إلى الحصالات (تجربة)</button>
+      <button class="btn-outline" onclick="resetCurrentDay()">تصفير عداد اليوم</button>
+      <button class="btn-outline" onclick="resetDemo()">↺ إعادة ضبط التجربة كاملة</button>
+    </div>
+  </div>
+
+  <div id="tab-pots" class="tab-content">
+    <div class="card">
+      <div class="card-title"><span>🏦 تقسيم الأرباح والحصالات</span><span class="lock-badge">معاينة تجريبية</span></div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">
+        في هذه النسخة التجريبية تظهر حصالتان كمثال. في <strong>النسخة الكاملة</strong> يمكنك إنشاء وتعديل وحذف أي عدد من الحصالات حسب أولويات محطتك (الكراء، السلعة، الماتريال، الادخار...).
+      </p>
+      <div class="pot-card">
+        <div class="pot-info"><h4>🛠️ حصالة الماتريال والسلعة</h4><span>النسبة التجريبية: 40%</span></div>
+        <div class="pot-balance"><strong id="pot-1-bal">0 دج</strong><small>الرصيد المتراكم</small></div>
+      </div>
+      <div class="pot-card">
+        <div class="pot-info"><h4>💰 حصالة الربح والادخار</h4><span>النسبة التجريبية: 60%</span></div>
+        <div class="pot-balance"><strong id="pot-2-bal">0 دج</strong><small>الرصيد المتراكم</small></div>
+      </div>
+      <div class="locked-box">
+        <p>🔒 إضافة حصالات جديدة، تعديل النسب، تسجيل المصروفات من الحصالات، وعرض السجل التاريخي الكامل متاح في النسخة المخصصة.</p>
+        <button class="btn-upgrade" onclick="openUpgradeModal()">احصل على النسخة الكاملة باسم محطتك</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-settings" class="tab-content">
+    <div class="card">
+      <div class="card-title"><span>⚙️ إعدادات وتخصيص المحطة</span></div>
+      <div class="setting-locked-item" onclick="openUpgradeModal()">
+        <div><strong>🏷️ اسم المحطة والشعار (Logo)</strong><div style="font-size:.8rem;color:var(--muted)">تخصيص الواجهة باسم وشعار محطتك</div></div>
+        <span class="lock-badge">🔒 النسخة الكاملة</span>
+      </div>
+      <div class="setting-locked-item" onclick="openUpgradeModal()">
+        <div><strong>👷 تعديل أسعار العمال وأنواع الغسيل</strong><div style="font-size:.8rem;color:var(--muted)">تغيير تسعيرة كل غسلة أو إضافة عمال</div></div>
+        <span class="lock-badge">🔒 النسخة الكاملة</span>
+      </div>
+      <div class="setting-locked-item" onclick="openUpgradeModal()">
+        <div><strong>🏦 إدارة الحصالات المرنة (إضافة / حذف)</strong><div style="font-size:.8rem;color:var(--muted)">ضبط الحصالات والنسب المئوية بحرية</div></div>
+        <span class="lock-badge">🔒 النسخة الكاملة</span>
+      </div>
+      <div class="setting-locked-item" onclick="openUpgradeModal()">
+        <div><strong>💾 النسخ الاحتياطي ونقل البيانات (Backup)</strong><div style="font-size:.8rem;color:var(--muted)">حفظ بياناتك واسترجاعها في أي وقت</div></div>
+        <span class="lock-badge">🔒 النسخة الكاملة</span>
+      </div>
+      <div class="locked-box" style="margin-top:16px">
+        <p>هل أعجبتك سرعة الحساب؟ نجهز لك نسختك الخاصة خلال دقائق ومضبوطة على نظام عمل محطتك.</p>
+        <a id="wa-settings" href="#" target="_blank" rel="noopener" class="btn-upgrade">💬 تواصل معنا عبر واتساب للنسخة الكاملة</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchTab('daily',this)"><span class="icon">⚡</span><span>الحساب اليومي</span></button>
+  <button class="nav-btn" onclick="switchTab('pots',this)"><span class="icon">🏦</span><span>الحصالات</span></button>
+  <button class="nav-btn" onclick="switchTab('settings',this)"><span class="icon">⚙️</span><span>التخصيص</span></button>
+</nav>
+
+<div id="upgrade-modal" class="modal-overlay" onclick="closeUpgradeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3>🚀 النسخة الكاملة المخصصة لمحطتك</h3>
+    <p>هذه نسخة تجريبية لاستعراض سرعة التطبيق. عند طلب النسخة الكاملة ستحصل على:</p>
+    <ul class="modal-features">
+      <li>✅ واجهة باسم وشعار محطتك الخاص</li>
+      <li>✅ تعديل أسعار وأنواع الغسيل بحرية</li>
+      <li>✅ إضافة وتعديل وحذف الحصالات حسب حاجتك</li>
+      <li>✅ سجل كامل للمداخيل والمصاريف والنسخ الاحتياطي</li>
+      <li>✅ يعمل بدون إنترنت مباشرة من شاشة الهاتف</li>
+    </ul>
+    <a id="wa-modal" href="#" target="_blank" rel="noopener" class="btn-upgrade">📲 اطلب نسختك الآن عبر واتساب</a>
+    <button class="btn-outline" onclick="document.getElementById('upgrade-modal').classList.remove('open')">متابعة التجربة</button>
+  </div>
+</div>
+
+<script>
+// ⚠️ غيّر الرقم برقمك الحقيقي بالصيغة الدولية بدون + (مثال: 213661234567)
+const WA_NUMBER = '213559731171';
+const WA_MSG_SETTINGS = 'السلام عليكم، جربت النسخة التجريبية لتطبيق إدارة محطة الغسيل وأريد الاستفسار عن النسخة الكاملة';
+const WA_MSG_MODAL = 'السلام عليكم، أريد طلب النسخة الكاملة لتطبيق إدارة محطة الغسيل';
+
+const RATES = { full: 300, single: 200, water: 100 };
+const STORE_KEY = 'carwash_demo_state';
+const defaultState = () => ({ counts: { full: 2, single: 1, water: 0 }, kass: 4500, expenses: 500, pots: [12000, 18000] });
+
+const fmt = n => Number(n).toLocaleString('en-US');
+const waLink = msg => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && s.counts && Array.isArray(s.pots) && s.pots.length === 2) return s;
+  } catch (e) {}
+  return defaultState();
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let state = loadState();
+
+function workerTotal() {
+  return state.counts.full * RATES.full + state.counts.single * RATES.single + state.counts.water * RATES.water;
+}
+
+function updateWash(type, delta) {
+  state.counts[type] = Math.max(0, state.counts[type] + delta);
+  saveState(); render();
+}
+
+function calculateAll() {
+  state.kass = parseFloat(document.getElementById('input-kass').value) || 0;
+  state.expenses = parseFloat(document.getElementById('input-expenses').value) || 0;
+  saveState(); render();
+}
+
+function render() {
+  ['full', 'single', 'water'].forEach(k => document.getElementById('count-' + k).textContent = state.counts[k]);
+  const wt = workerTotal();
+  const net = state.kass - wt - state.expenses;
+  document.getElementById('cars-total').textContent = state.counts.full + state.counts.single + state.counts.water;
+  document.getElementById('worker-total').textContent = fmt(wt);
+  document.getElementById('sum-kass').textContent = fmt(state.kass) + ' دج';
+  document.getElementById('sum-worker').textContent = fmt(wt) + ' دج';
+  document.getElementById('sum-expenses').textContent = fmt(state.expenses) + ' دج';
+  const netEl = document.getElementById('sum-net');
+  netEl.textContent = fmt(net) + ' دج';
+  netEl.style.color = net < 0 ? '#f87171' : '#34d399';
+  document.getElementById('pot-1-bal').textContent = fmt(state.pots[0]) + ' دج';
+  document.getElementById('pot-2-bal').textContent = fmt(state.pots[1]) + ' دج';
+}
+
+function syncInputs() {
+  document.getElementById('input-kass').value = state.kass || '';
+  document.getElementById('input-expenses').value = state.expenses || '';
+}
+
+function closeDayDemo() {
+  const net = state.kass - workerTotal() - state.expenses;
+  if (net <= 0) {
+    alert('يرجى إدخال مدخول لاكاس أكبر من المصاريف وأجرة العامل لتجربة الترحيل.');
+    return;
+  }
+  state.pots[0] += Math.round(net * 0.4);
+  state.pots[1] += Math.round(net * 0.6);
+  state.counts = { full: 0, single: 0, water: 0 };
+  state.kass = 0; state.expenses = 0;
+  syncInputs(); saveState(); render();
+  alert('✅ تم ترحيل صافي اليوم إلى الحصالات التجريبية! انتقل إلى تبويب (الحصالات) لمشاهدة التحديث.');
+}
+
+function resetCurrentDay() {
+  state.counts = { full: 0, single: 0, water: 0 };
+  state.kass = 0; state.expenses = 0;
+  syncInputs(); saveState(); render();
+}
+
+function resetDemo() {
+  state = defaultState();
+  syncInputs(); saveState(); render();
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function openUpgradeModal() { document.getElementById('upgrade-modal').classList.add('open'); }
+function closeUpgradeModal(e) {
+  if (e.target.id === 'upgrade-modal') document.getElementById('upgrade-modal').classList.remove('open');
+}
+
+document.getElementById('wa-settings').href = waLink(WA_MSG_SETTINGS);
+document.getElementById('wa-modal').href = waLink(WA_MSG_MODAL);
+syncInputs();
+render();
+</script>
+</body>
+</html>
